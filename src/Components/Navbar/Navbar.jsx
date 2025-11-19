@@ -1,11 +1,29 @@
-import React from 'react';
-import { NavLink } from 'react-router';
+import React, { use } from 'react';
+import { Link, NavLink } from 'react-router';
+import './Navbar.css'
+import { AuthContext } from '../../Context/AuthContext';
 
 const Navbar = () => {
+
+    const {user, signOutUser} = use(AuthContext);
+    console.log(user)
+
+    const handleSignOut = () =>{
+        signOutUser();
+    }
+
+
     const links = <>
      <li><NavLink to='/'>Home</NavLink></li>
      <li><NavLink to='/login'>Login</NavLink></li>
      <li><NavLink to='/register'>Register</NavLink></li>
+     <li><NavLink to='/dashBoard'>DashBoard</NavLink></li>
+     {
+        user && <>
+        <li><NavLink to='/orders'>Orders</NavLink></li>
+        <li><NavLink to='/profile'>Profile</NavLink></li>
+        </>
+     }
     </>
     return (
         <div className="navbar bg-base-100 shadow-sm">
@@ -32,7 +50,12 @@ const Navbar = () => {
                 </ul>
             </div>
             <div className="navbar-end">
-                <a className="btn">Button</a>
+                {
+                    user ? <>
+                    <span>{user.email}</span>
+                    <a onClick={handleSignOut} className="btn">SignOut</a>
+                    </> :  <Link to= '/login'>Login</Link>
+                }
             </div>
         </div>
     );
